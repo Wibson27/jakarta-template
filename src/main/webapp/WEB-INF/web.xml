@@ -9,22 +9,22 @@
 
     <!-- =====================================================
          FILTER ORDER MATTERS — declared order = execution order
-         EncodingFilter must come before LoginFilter
+         EncodingFilter MUST come before LoginFilter
          ===================================================== -->
 
     <filter>
         <filter-name>EncodingFilter</filter-name>
-        <filter-class>com.example.demo.filter.EncodingFilter</filter-class>
+        <filter-class>com.rifqi.demo.filter.EncodingFilter</filter-class>
     </filter>
     <filter-mapping>
         <filter-name>EncodingFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
 
-    <!-- Uncomment and configure LoginFilter when needed
+    <!-- Uncomment when you need login protection
     <filter>
         <filter-name>LoginFilter</filter-name>
-        <filter-class>com.example.demo.filter.LoginFilter</filter-class>
+        <filter-class>com.rifqi.demo.filter.LoginFilter</filter-class>
     </filter>
     <filter-mapping>
         <filter-name>LoginFilter</filter-name>

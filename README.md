@@ -1,6 +1,6 @@
 # Jakarta EE 10 Template — Tomcat 10.1
 
-Template project for Java Web development with Tomcat 10.1.
+A working reference template for Java Web development with live servlet demos.
 
 ## Stack
 - Jakarta EE 10 (Servlet 6.0)
@@ -12,20 +12,28 @@ Template project for Java Web development with Tomcat 10.1.
 ```
 src/
 ├── main/
-│   ├── java/
-│   │   └── com/example/demo/
-│   │       ├── servlet/
-│   │       │   └── HelloServlet.java
-│   │       └── filter/
-│   │           ├── EncodingFilter.java   ← always runs first
-│   │           └── LoginFilter.java      ← activate when needed
+│   ├── java/com/rifqi/demo/
+│   │   ├── servlet/
+│   │   │   ├── GetDemoServlet.java       → GET params demo
+│   │   │   ├── PostDemoServlet.java      → POST form demo
+│   │   │   ├── ParamsDemoServlet.java    → getParameterMap demo
+│   │   │   ├── ForwardDemoServlet.java   → request forward
+│   │   │   ├── ForwardResultServlet.java → forward target
+│   │   │   ├── RedirectDemoServlet.java  → sendRedirect
+│   │   │   ├── RedirectResultServlet.java→ redirect target
+│   │   │   ├── CookieSetServlet.java     → set cookies
+│   │   │   ├── CookieReadServlet.java    → read cookies
+│   │   │   └── SessionDemoServlet.java   → HttpSession demo
+│   │   └── filter/
+│   │       ├── EncodingFilter.java       → UTF-8 encoding (runs first)
+│   │       └── LoginFilter.java          → login interception (activate when needed)
 │   ├── resources/
 │   └── webapp/
 │       ├── css/style.css
 │       ├── images/
 │       ├── js/
 │       ├── WEB-INF/web.xml
-│       └── index.jsp
+│       └── index.jsp                     → demo homepage with links
 └── test/
     ├── java/
     └── resources/
@@ -33,39 +41,36 @@ src/
 
 ## How to Use for a New Project
 
-1. Clone this repo:
+1. Clone:
 ```bash
-git clone https://github.com/YOUR_USERNAME/jakarta-template.git my-new-project
-cd my-new-project
+git clone https://github.com/YOUR_USERNAME/jakarta-template.git my-project
+cd my-project
 ```
 
-2. Open `pom.xml` and change:
-   - `<groupId>` → e.g. `com.rifqi`
-   - `<artifactId>` → your project name e.g. `web03`
+2. In `pom.xml` change `<artifactId>demo</artifactId>` to your project name
 
-3. Rename the java package folder from `com/example/demo` to match your groupId
+3. In `web.xml` change `com.rifqi.demo` to `com.rifqi.yourprojectname` in filter class names
 
-4. Build:
+4. Rename folder `src/main/java/com/rifqi/demo` to `com/rifqi/yourprojectname`
+   - VSCode will prompt to update package declarations — click OK
+
+5. Build:
 ```bash
 mvn clean package
 ```
 
-5. Deploy to Tomcat:
+6. Deploy:
 ```bash
-copy target\demo-1.0-SNAPSHOT.war "D:\tomcat\apache-tomcat-10.1.52\webapps\"
+cp target/demo.war "D:/tomcat/apache-tomcat-10.1.52/webapps/"
 ```
 
-## IMPORTANT — Add URIEncoding to Tomcat server.xml
-For Chinese characters in GET requests to work correctly,
-open Tomcat's `conf/server.xml` and add `URIEncoding="UTF-8"` to the Connector:
+7. Open: `http://localhost:9090/demo/`
 
+## IMPORTANT — server.xml
+Add `URIEncoding="UTF-8"` to Tomcat Connector for GET Chinese character support:
 ```xml
 <Connector port="9090" protocol="HTTP/1.1"
            connectionTimeout="20000"
            redirectPort="8443"
            URIEncoding="UTF-8" />
 ```
-
-## Filter Order
-EncodingFilter is declared before LoginFilter in web.xml on purpose.
-Encoding must be set before any login checks read request parameters.

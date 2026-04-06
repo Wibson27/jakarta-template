@@ -133,6 +133,9 @@
     </dependencies>
 
     <build>
+        <!-- WAR file will be named after artifactId only, no version suffix -->
+        <!-- URL will be: localhost:9090/{artifactId}/ -->
+        <finalName>${project.artifactId}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
